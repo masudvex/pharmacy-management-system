@@ -1,4 +1,4 @@
-# Pharmacy Management System — Phases 1, 2 and 3
+# Pharmacy Management System
 
 Web software for a pharmacy chain: one main branch (central warehouse) supplying 20+ branches.
 Phase 1 covers **inventory with batches and expiry, branch transfers, and POS billing**, with
@@ -8,7 +8,7 @@ Stack: Vue 3 · Django 5 + Django REST Framework · Django Channels · PostgreSQ
 
 ---
 
-## 1. Run it (about 10 minutes)
+## 1. Run it
 
 You need **Docker** and **Docker Compose** on a Linux server or your computer.
 
@@ -17,13 +17,12 @@ cp .env.example .env        # then edit passwords / domain in .env
 make init                   # build, create database tables, start, load demo data
 ```
 
-Without `make`, run the same steps by hand:
+Without `make` (for example on Windows PowerShell), run the same steps by hand. Type each command on ONE line; do not copy a trailing `\`:
 
 ```bash
 docker compose build
 docker compose up -d db redis
-docker compose run --rm -e RUN_MIGRATIONS=0 -v ./backend:/app backend \
-    python manage.py makemigrations core accounts catalog inventory transfers sales vendors online returns
+docker compose run --rm -e RUN_MIGRATIONS=0 -v ./backend:/app backend python manage.py makemigrations core accounts catalog inventory transfers sales vendors online returns
 docker compose build backend celery celery-beat
 docker compose up -d
 docker compose exec backend python manage.py seed_demo
@@ -55,7 +54,7 @@ Then log in as `manager_dhn`, request stock under **Transfers**, and watch it ap
 
 ---
 
-## 2. What Phase 1 does
+## 2. Inventory
 
 **Inventory**
 - Products with generic name, strength, form, pack, manufacturer, prescription (Rx) and cold-chain flags.
@@ -99,7 +98,7 @@ Then log in as `manager_dhn`, request stock under **Transfers**, and watch it ap
 
 ---
 
-## 2b. Phase 2: vendors (wholesale)
+## 2b. Vendors (wholesale)
 
 - **Vendor accounts** with a price group (e.g. Gold 18% off MRP, Silver 14%), optional fixed price per product,
   credit limit and payment terms. Created in *Vendors & dues*; give a vendor a **portal login** in the same form.
@@ -131,7 +130,7 @@ docker compose exec backend python manage.py import_stock /tmp/opening_stock.csv
 Import stock only once per file: quantities are added to what is already there. To start clean for real use,
 skip `seed_demo` (or reset with `docker compose down -v`).
 
-## 2c. Phase 3: online shop, payments, delivery, returns
+## 2c. Online shop, payments, delivery, returns
 
 **Customer shop** at `/shop` (no login to browse): search, cart, sign up with a mobile number, checkout, order tracking
 that updates live, cancel before preparation, wallet credit.
@@ -173,7 +172,7 @@ The accountant's *Refunds to pay* list shows what must be sent back and is marke
 
 New demo logins (password `demo1234`): rider `rider1`; shop customer `01711111111`.
 
-## 2d. Phase 4: reports, exports, offline billing
+## 2d. Reports, exports, offline billing
 
 ### Reports (menu: Reports)
 Owner / head office / accountant see all branches. A branch manager sees only their own branch.
