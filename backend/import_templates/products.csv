@@ -1,0 +1,3 @@
+sku,barcode,name,generic_name,strength,form,pack_size,unit,category,manufacturer,mrp,is_rx,is_cold_chain,reorder_level
+P90001,8901234500011,Napa,Paracetamol,500 mg,TABLET,10 x 10,pcs,Medicine,Beximco,1.20,no,no,50
+P90002,8901234500028,Insulatard,Isophane insulin,10 ml,INJECTION,1 vial,pcs,Medicine,Novo Nordisk,420.00,yes,yes,10
