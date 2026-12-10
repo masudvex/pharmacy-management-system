@@ -1,8 +1,6 @@
-# Pharmacy Management System
+# Pharmacy Management & Distribution System
 
-Web software for a pharmacy chain: one main branch (central warehouse) supplying 20+ branches.
-Phase 1 covers **inventory with batches and expiry, branch transfers, and POS billing**, with
-**real-time updates** across all branches.
+Web software for a pharmacy chain that connects your main branch, all your other branches, vendors/wholesale customers, and online retail customers under one centralized digital platform.
 
 Stack: Vue 3 · Django 5 + Django REST Framework · Django Channels · PostgreSQL 16 · Redis 7 · Celery · Docker.
 
