@@ -5,3 +5,7 @@ node_modules/
 dist/
 backend/staticfiles/
 backend/media/
+
+# Django migrations
+*/migrations/*
+!*/migrations/__init__.py
