@@ -6,6 +6,6 @@ dist/
 backend/staticfiles/
 backend/media/
 
-# Django migrations
-backend/migrations/*
-!backend/migrations/__init__.py
+# Ignore migrations for all Django apps
+backend/apps/**/migrations/*
+!backend/apps/**/migrations/__init__.py
